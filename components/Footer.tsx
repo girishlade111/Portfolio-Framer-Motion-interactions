@@ -1,13 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight, Instagram, Linkedin, Github, Terminal, Mail } from 'lucide-react';
+import { ArrowRight, Camera, Briefcase, GitBranch, Code2, Mail } from 'lucide-react';
 
 const socialLinks = [
-  { label: 'Instagram', href: 'https://www.instagram.com/girish_lade_/', icon: Instagram },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/girish-lade-075bba201/', icon: Linkedin },
-  { label: 'GitHub', href: 'https://github.com/girishlade111', icon: Github },
-  { label: 'Codepen', href: 'https://codepen.io/Girish-Lade-the-looper', icon: Terminal },
+  { label: 'Instagram', href: 'https://www.instagram.com/girish_lade_/', icon: Camera },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/girish-lade-075bba201/', icon: Briefcase },
+  { label: 'GitHub', href: 'https://github.com/girishlade111', icon: GitBranch },
+  { label: 'Codepen', href: 'https://codepen.io/Girish-Lade-the-looper', icon: Code2 },
   { label: 'Email', href: 'mailto:admin@ladestack.in', icon: Mail },
 ];
 
