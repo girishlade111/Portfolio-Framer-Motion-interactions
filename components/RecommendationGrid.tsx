@@ -10,65 +10,70 @@ interface RecommendationGridProps {
 }
 
 export function RecommendationGrid({ projects }: RecommendationGridProps) {
-  const recommended = projects.slice(0, 8);
+  const recommended = projects.slice(0, 10);
 
   return (
-    <section className="max-w-[1440px] mx-auto py-16 md:py-24">
+    <section className="max-w-[1440px] mx-auto py-24 md:py-32">
       <motion.div
-        className="mb-6 px-4"
+        className="mb-8 px-4"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <div className="flex items-center justify-between">
-          <h2 className="text-[20px] md:text-[24px] font-light tracking-editorial font-[family-name:var(--font-inter-tight)]">
-            More Projects
-          </h2>
+        <div className="flex items-end justify-between">
+          <div>
+            <span className="text-meta uppercase tracking-[0.2em] text-text-secondary">Related</span>
+            <h2 className="text-[32px] font-light tracking-editorial mt-2">
+              Keep Exploring
+            </h2>
+          </div>
           <Link
-            href="#portfolio"
-            className="text-[9px] uppercase tracking-[0.15em] text-text-secondary hover:text-text-primary transition-colors"
+            href="/"
+            className="text-meta uppercase tracking-[0.2em] text-text-secondary hover:text-text-primary transition-colors border-b border-border pb-1"
             data-cursor-hover
           >
-            View All
+            View All Index
           </Link>
         </div>
-        <div className="h-px bg-border mt-4" />
       </motion.div>
 
       {/* Horizontal scrolling cards */}
-      <div className="scroll-container">
-        <div className="flex gap-3 px-4 pb-4" style={{ width: 'max-content' }}>
+      <div className="no-scrollbar overflow-x-auto">
+        <div className="flex gap-4 px-4 pb-12" style={{ width: 'max-content' }}>
           {recommended.map((project, index) => (
             <motion.div
               key={project.slug}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.03 }}
+              transition={{ duration: 0.5, delay: index * 0.05 }}
               className="flex-shrink-0"
-              style={{ width: 160 }}
+              style={{ width: 180 }}
             >
               <Link href={`/project/${project.slug}`} className="group block" data-cursor-hover>
-                <div className="relative overflow-hidden bg-bg-dark mb-2" style={{ width: 160, height: 90 }}>
+                <div className="relative overflow-hidden bg-bg-primary border-editorial mb-3 aspect-[16/9]" style={{ width: 180 }}>
                   <motion.div
                     className="w-full h-full"
-                    whileHover={{ scale: 1.015 }}
-                    transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+                    whileHover={{ scale: 1.01 }}
+                    transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
                   >
                     <Image
                       src={project.thumbnail}
                       alt={project.title}
                       fill
                       className="object-cover"
-                      sizes="160px"
+                      sizes="180px"
                     />
                   </motion.div>
                 </div>
-                <h4 className="text-[10px] font-medium group-hover:opacity-70 transition-opacity duration-500 truncate">
+                <h4 className="text-title font-medium group-hover:opacity-70 transition-opacity duration-300 truncate uppercase">
                   {project.title}
                 </h4>
-                <p className="text-[9px] text-text-secondary mt-0.5">{project.category}</p>
+                <div className="flex justify-between items-center mt-1">
+                  <p className="text-meta text-text-secondary uppercase">{project.category}</p>
+                  <p className="text-meta text-text-secondary/40">{project.year}</p>
+                </div>
               </Link>
             </motion.div>
           ))}
@@ -77,3 +82,4 @@ export function RecommendationGrid({ projects }: RecommendationGridProps) {
     </section>
   );
 }
+
