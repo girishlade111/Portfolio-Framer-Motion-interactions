@@ -181,7 +181,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               </h3>
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-bg-primary border-editorial flex items-center justify-center">
-                  <span className="text-meta font-medium">GL</span>
+                  <span className="text-meta font-normal">GL</span>
                 </div>
                 <div>
                   <p className="text-title uppercase tracking-wider">Girish Lade</p>

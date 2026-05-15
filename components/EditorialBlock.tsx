@@ -30,7 +30,7 @@ export function EditorialBlock() {
           <div className="h-px bg-border my-10" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
-              <h4 className="text-[11px] font-medium uppercase tracking-wider mb-3">The Philosophy</h4>
+              <h4 className="text-[11px] font-normal uppercase tracking-wider mb-3">The Philosophy</h4>
               <p className="text-[13px] leading-[1.6] text-text-secondary">
                 In this conversation, we explore the intersection of brutal minimalism and rich interaction
                 design, discussing how constraint-driven creativity produces the most compelling digital
@@ -38,7 +38,7 @@ export function EditorialBlock() {
               </p>
             </div>
             <div>
-              <h4 className="text-[11px] font-medium uppercase tracking-wider mb-3">The Outcome</h4>
+              <h4 className="text-[11px] font-normal uppercase tracking-wider mb-3">The Outcome</h4>
               <p className="text-[13px] leading-[1.6] text-text-secondary">
                 The interview covers topics from typography as a design system to the role
                 of motion in creating spatial understanding and emotional connection.
@@ -154,7 +154,7 @@ export function EditorialBlock() {
                 </blockquote>
               </div>
               <div className="border-t border-border pt-6">
-                <p className="text-title font-medium uppercase tracking-wider">{item.name}</p>
+                <p className="text-title font-normal uppercase tracking-wider">{item.name}</p>
                 <div className="flex justify-between items-center mt-1">
                   <p className="text-meta text-text-secondary">{item.role}</p>
                   <p className="text-[9px] text-text-secondary opacity-50">{item.date}</p>

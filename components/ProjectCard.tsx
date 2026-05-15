@@ -41,7 +41,7 @@ export function ProjectCard({ project, index, large = false }: ProjectCardProps)
         {/* Metadata */}
         <div className="py-3 px-1 flex flex-col gap-1">
           <div className="flex items-start justify-between">
-            <h4 className="text-title font-medium leading-tight tracking-tight uppercase group-hover:opacity-70 transition-opacity duration-300">
+            <h4 className="text-title font-normal leading-tight tracking-tight uppercase group-hover:opacity-70 transition-opacity duration-300">
               {project.title}
             </h4>
             <span className="text-meta text-text-secondary">

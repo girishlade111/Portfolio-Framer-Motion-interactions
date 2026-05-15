@@ -62,7 +62,7 @@ export function Navbar() {
 
           {/* Center: Title */}
           <div className="absolute left-1/2 -translate-x-1/2">
-            <a href="/" className="text-title font-medium tracking-[0.3em] uppercase" data-cursor-hover>
+            <a href="/" className="text-title font-normal tracking-[0.3em] uppercase" data-cursor-hover>
               Portfolio &mdash; 2026
             </a>
           </div>
@@ -75,7 +75,7 @@ export function Navbar() {
             <div className="h-3 w-px bg-border hidden md:block" />
             <a
               href="/"
-              className="text-meta font-medium tracking-widest uppercase hover:opacity-50 transition-opacity"
+              className="text-meta font-normal tracking-widest uppercase hover:opacity-50 transition-opacity"
               data-cursor-hover
             >
               Girish Lade
