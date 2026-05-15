@@ -1,12 +1,12 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Github, Linkedin, AtSign, Mail, ArrowUpRight } from 'lucide-react';
+import { Code, Globe, AtSign, Mail, ArrowUpRight } from 'lucide-react';
 import { MagneticButton } from './MagneticButton';
 
 const socialLinks = [
-  { icon: Github, label: 'GitHub', href: 'https://github.com/girishlade111' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com' },
+  { icon: Code, label: 'GitHub', href: 'https://github.com/girishlade111' },
+  { icon: Globe, label: 'LinkedIn', href: 'https://linkedin.com' },
   { icon: AtSign, label: 'Twitter', href: 'https://twitter.com' },
   { icon: Mail, label: 'Email', href: 'mailto:hello@girishlade.com' },
 ];
