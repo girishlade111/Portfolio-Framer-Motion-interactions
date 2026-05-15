@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { MagneticButton } from './MagneticButton';
 
 const navItems = [
   { label: 'Portfolio', href: '#portfolio' },
@@ -19,21 +18,21 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.2,
+      staggerChildren: 0.03,
+      delayChildren: 0.15,
     },
   },
   exit: {
     opacity: 0,
     transition: {
-      staggerChildren: 0.04,
+      staggerChildren: 0.02,
       staggerDirection: -1,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
@@ -41,7 +40,7 @@ const itemVariants = {
   },
   exit: {
     opacity: 0,
-    y: -20,
+    y: -10,
     transition: { duration: 0.3 },
   },
 };
@@ -51,7 +50,7 @@ const letterVariants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: 0.3 + i * 0.03, duration: 0.4, ease: [0.25, 0.1, 0.25, 1] as const },
+    transition: { delay: 0.2 + i * 0.03, duration: 0.4, ease: [0.25, 0.1, 0.25, 1] as const },
   }),
 };
 
@@ -68,20 +67,20 @@ export function SidebarMenu({ onClose }: SidebarMenuProps) {
       exit={{ clipPath: 'inset(0 0 100% 0)' }}
       transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 h-full flex flex-col">
+      <div className="max-w-[1440px] mx-auto px-4 h-full flex flex-col">
         {/* Header */}
-        <div className="h-16 flex items-center justify-between border-b border-border">
-          <span className="text-sm font-semibold tracking-widest uppercase">Menu</span>
-          <button onClick={onClose} className="p-1" data-cursor-hover aria-label="Close menu">
-            <X size={20} strokeWidth={1.5} />
+        <div className="h-8 flex items-center justify-between border-b border-border">
+          <span className="text-[10px] tracking-[0.15em] uppercase">Menu</span>
+          <button onClick={onClose} className="p-0.5" data-cursor-hover aria-label="Close menu">
+            <X size={13} strokeWidth={1.2} />
           </button>
         </div>
 
         {/* Content */}
-        <div className="flex-1 flex flex-col lg:flex-row items-start lg:items-center justify-between py-16 lg:py-0">
+        <div className="flex-1 flex flex-col lg:flex-row items-start lg:items-center justify-between py-12 lg:py-0">
           {/* Nav Items */}
           <motion.nav
-            className="flex flex-col gap-2 lg:gap-4"
+            className="flex flex-col gap-1 lg:gap-2"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
@@ -104,55 +103,47 @@ export function SidebarMenu({ onClose }: SidebarMenuProps) {
                       variants={letterVariants}
                       initial="hidden"
                       animate="visible"
-                      className="text-5xl md:text-7xl lg:text-8xl font-thin tracking-editorial leading-none"
+                      className="text-[40px] md:text-[56px] lg:text-[72px] font-light tracking-editorial leading-none font-[family-name:var(--font-inter-tight)]"
                     >
                       {letter}
                     </motion.span>
                   ))}
                 </div>
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-text-primary group-hover:w-full transition-all duration-500" />
+                <span className="absolute bottom-0 left-0 w-0 h-px bg-text-primary group-hover:w-full transition-all duration-500" />
               </motion.a>
             ))}
           </motion.nav>
 
-          {/* Right side - Featured & CTA */}
+          {/* Right side */}
           <motion.div
-            className="mt-12 lg:mt-0 lg:ml-16 flex flex-col gap-8"
-            initial={{ opacity: 0, x: 40 }}
+            className="mt-8 lg:mt-0 lg:ml-16 flex flex-col gap-6"
+            initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
+            transition={{ delay: 0.4, duration: 0.5 }}
           >
-            {/* Featured Project Card */}
-            <div className="w-full lg:w-80">
-              <p className="text-xs uppercase tracking-widest text-text-secondary mb-4">Featured Project</p>
-              <div className="aspect-[4/3] bg-bg-dark rounded-sm overflow-hidden mb-4">
+            <div className="w-full lg:w-64">
+              <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary mb-3">Featured Project</p>
+              <div className="aspect-[4/3] bg-bg-dark overflow-hidden mb-3">
                 <img
                   src="https://picsum.photos/seed/featured/400/300"
                   alt="Featured project"
                   className="w-full h-full object-cover opacity-90"
                 />
               </div>
-              <h3 className="text-lg font-medium mb-1">Aurora Dashboard</h3>
-              <p className="text-sm text-text-secondary">Real-time analytics platform</p>
-            </div>
-
-            {/* CTA */}
-            <div>
-              <MagneticButton className="bg-text-primary text-white px-8 py-3 text-sm font-medium tracking-wider uppercase">
-                Get in Touch
-              </MagneticButton>
+              <h3 className="text-[12px] font-medium mb-0.5">Aurora Dashboard</h3>
+              <p className="text-[10px] text-text-secondary">Real-time analytics platform</p>
             </div>
           </motion.div>
         </div>
 
         {/* Footer */}
         <motion.div
-          className="h-16 flex items-center border-t border-border"
+          className="h-8 flex items-center border-t border-border"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
+          transition={{ delay: 0.5 }}
         >
-          <p className="text-xs text-text-secondary tracking-wider">
+          <p className="text-[9px] text-text-secondary tracking-[0.1em]">
             &copy; 2026 Girish Lade. All rights reserved.
           </p>
         </motion.div>
