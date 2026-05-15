@@ -2,14 +2,15 @@
 
 @theme {
   --color-bg-primary: #f5f5f5;
+  --color-bg-nav: #fafafa;
   --color-bg-white: #ffffff;
-  --color-bg-dark: #1d1d1d;
-  --color-border: rgba(0, 0, 0, 0.08);
+  --color-bg-dark: #111111;
+  --color-border: rgba(0, 0, 0, 0.06);
   --color-text-primary: #111111;
-  --color-text-secondary: #7a7a7a;
-  --color-accent: #d8c66a;
+  --color-text-secondary: #777777;
+  --color-hover: rgba(0, 0, 0, 0.03);
 
-  --font-heading: "Inter", "Helvetica Neue", "Arial", sans-serif;
+  --font-heading: "Inter Tight", "Inter", "Helvetica Neue", "Arial", sans-serif;
   --font-body: "Inter", "Helvetica Neue", "Arial", sans-serif;
 }
 
@@ -17,6 +18,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  border-radius: 0;
 }
 
 html {
@@ -34,7 +36,7 @@ body {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 3px;
 }
 
 ::-webkit-scrollbar-track {
@@ -42,17 +44,16 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
-  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.12);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.2);
 }
 
 /* Selection */
 ::selection {
-  background: var(--color-accent);
+  background: rgba(0, 0, 0, 0.08);
   color: var(--color-text-primary);
 }
 
@@ -68,21 +69,6 @@ img {
   transition: opacity 0.3s ease;
 }
 
-/* Grid separator line */
-.grid-separator {
-  position: relative;
-}
-
-.grid-separator::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--color-border);
-}
-
 /* Letter spacing utility */
 .tracking-editorial {
   letter-spacing: -0.03em;
@@ -93,16 +79,23 @@ img {
   font-weight: 200;
 }
 
-/* Text gradient */
-.text-gradient {
-  background: linear-gradient(135deg, var(--color-text-primary), var(--color-text-secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Horizontal scroll container */
+.scroll-container {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-/* Animate on scroll placeholder */
-.reveal-hidden {
-  opacity: 0;
-  transform: translateY(80px);
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
