@@ -23,7 +23,6 @@ export function CustomCursor() {
   );
 
   useEffect(() => {
-    // Only show custom cursor on devices with fine pointer
     const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
     if (!hasFinePointer) return;
 
@@ -67,10 +66,10 @@ export function CustomCursor() {
       <motion.div
         className="rounded-full bg-white"
         animate={{
-          width: isHovering ? 64 : 12,
-          height: isHovering ? 64 : 12,
+          width: isHovering ? 32 : 6,
+          height: isHovering ? 32 : 6,
         }}
-        transition={{ type: 'spring', damping: 20, stiffness: 300 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
       />
     </motion.div>
   );
