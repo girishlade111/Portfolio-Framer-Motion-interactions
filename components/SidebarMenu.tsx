@@ -85,7 +85,7 @@ export function SidebarMenu({ onClose }: SidebarMenuProps) {
               className="group flex items-baseline gap-6"
               data-cursor-hover
             >
-              <span className="text-meta text-text-secondary/40 font-medium">0{i + 1}</span>
+              <span className="text-meta text-text-secondary/40 font-normal">0{i + 1}</span>
               <span className="text-[48px] md:text-[80px] lg:text-[110px] font-light leading-[0.9] tracking-[-0.04em] group-hover:translate-x-4 transition-transform duration-500 group-hover:italic">
                 {item.label}
               </span>
@@ -112,7 +112,7 @@ export function SidebarMenu({ onClose }: SidebarMenuProps) {
             </div>
             <div className="flex justify-between items-start">
               <div>
-                <h3 className="text-title font-medium uppercase tracking-wider mb-1">Ether Vision</h3>
+                <h3 className="text-title font-normal uppercase tracking-wider mb-1">Ether Vision</h3>
                 <p className="text-meta text-text-secondary">Spatial Computing &mdash; 2026</p>
               </div>
               <ArrowRight size={14} className="text-text-secondary" />
