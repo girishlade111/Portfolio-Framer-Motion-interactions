@@ -34,42 +34,46 @@ export function Navbar() {
   return (
     <>
       <motion.nav
-        className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border"
+        className="fixed top-0 left-0 right-0 z-50 bg-bg-nav border-b border-border"
         animate={{ y: hidden ? -100 : 0 }}
         transition={{ duration: 0.3, ease: 'easeInOut' }}
+        style={{ height: 32 }}
       >
-        <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 h-16 flex items-center justify-between">
-          {/* Left */}
-          <div className="flex items-center gap-6">
+        <div className="max-w-[1440px] mx-auto px-4 h-full flex items-center justify-between">
+          {/* Left: logo, menu, search */}
+          <div className="flex items-center gap-3">
+            <a href="/" className="text-[10px] font-medium tracking-[0.15em] uppercase" data-cursor-hover>
+              Portfolio
+            </a>
             <button
               onClick={() => setIsMenuOpen(true)}
-              className="p-1"
+              className="p-0.5"
               data-cursor-hover
               aria-label="Open menu"
             >
-              <Menu size={20} strokeWidth={1.5} />
+              <Menu size={13} strokeWidth={1.2} />
             </button>
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
-              className="p-1"
+              className="p-0.5"
               data-cursor-hover
               aria-label="Search"
             >
-              <Search size={20} strokeWidth={1.5} />
+              <Search size={13} strokeWidth={1.2} />
             </button>
             <AnimatePresence>
               {isSearchOpen && (
                 <motion.div
                   initial={{ width: 0, opacity: 0 }}
-                  animate={{ width: 200, opacity: 1 }}
+                  animate={{ width: 160, opacity: 1 }}
                   exit={{ width: 0, opacity: 0 }}
                   transition={{ duration: 0.3 }}
                   className="overflow-hidden"
                 >
                   <input
                     type="text"
-                    placeholder="Search projects..."
-                    className="w-full text-sm bg-transparent border-b border-text-primary outline-none py-1 placeholder:text-text-secondary"
+                    placeholder="Search..."
+                    className="w-full text-[10px] bg-transparent border-b border-text-primary outline-none py-0.5 placeholder:text-text-secondary"
                     autoFocus
                   />
                 </motion.div>
@@ -77,18 +81,18 @@ export function Navbar() {
             </AnimatePresence>
           </div>
 
-          {/* Center - Logo */}
-          <div className="absolute left-1/2 -translate-x-1/2">
-            <a href="/" className="text-sm font-semibold tracking-widest uppercase" data-cursor-hover>
-              Portfolio
-            </a>
+          {/* Center: page title */}
+          <div className="absolute left-1/2 -translate-x-1/2 hidden md:block">
+            <span className="text-[10px] tracking-[0.2em] uppercase text-text-secondary">
+              Selected Works
+            </span>
           </div>
 
-          {/* Right */}
+          {/* Right: user name */}
           <div className="flex items-center">
             <a
               href="/"
-              className="text-xs font-medium tracking-widest uppercase text-text-secondary hover:text-text-primary transition-colors"
+              className="text-[10px] font-medium tracking-[0.12em] uppercase text-text-secondary hover:text-text-primary transition-colors"
               data-cursor-hover
             >
               Girish Lade
