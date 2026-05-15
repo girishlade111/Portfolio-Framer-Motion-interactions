@@ -230,7 +230,7 @@ export default function RootLayout({
                   urlTemplate: `${SITE_URL}/?search={search_term_string}`,
                 },
                 'query-input': 'required name=search_term_string',
-              }),
+              },
             }),
           }}
         />
