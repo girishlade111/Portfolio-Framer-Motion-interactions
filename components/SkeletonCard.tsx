@@ -1,17 +1,15 @@
 'use client';
 
-import { motion } from 'framer-motion';
-
 export function SkeletonCard() {
   return (
     <div className="animate-pulse">
-      <div className="aspect-[3/4] bg-gray-200 mb-4" />
-      <div className="flex items-center justify-between py-4 border-b border-border">
-        <div>
-          <div className="h-4 w-32 bg-gray-200 rounded mb-2" />
-          <div className="h-3 w-20 bg-gray-200 rounded" />
+      <div className="aspect-[4/3] bg-gray-200 mb-2" />
+      <div className="py-2">
+        <div className="h-3 w-24 bg-gray-200 mb-1" />
+        <div className="flex items-center justify-between">
+          <div className="h-2 w-16 bg-gray-200" />
+          <div className="h-2 w-8 bg-gray-200" />
         </div>
-        <div className="h-3 w-8 bg-gray-200 rounded" />
       </div>
     </div>
   );
