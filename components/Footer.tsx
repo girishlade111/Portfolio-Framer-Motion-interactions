@@ -4,9 +4,11 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 const socialLinks = [
-  { label: 'Twitter', href: 'https://twitter.com/girishlade' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/girishlade' },
-  { label: 'Email', href: 'mailto:hello@girishlade.com' },
+  { label: 'Instagram', href: 'https://www.instagram.com/girish_lade_/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/girish-lade-075bba201/' },
+  { label: 'GitHub', href: 'https://github.com/girishlade111' },
+  { label: 'Codepen', href: 'https://codepen.io/Girish-Lade-the-looper' },
+  { label: 'Email', href: 'mailto:admin@ladestack.in' },
 ];
 
 export function Footer() {
@@ -25,7 +27,7 @@ export function Footer() {
             Have a project in mind?
           </h2>
           <a
-            href="mailto:hello@girishlade.com"
+            href="mailto:admin@ladestack.in"
             className="group flex items-center gap-6 mt-16"
             data-cursor-hover
           >
@@ -33,7 +35,7 @@ export function Footer() {
               <ArrowRight size={24} className="group-hover:translate-x-1 transition-transform" />
             </div>
             <span className="text-[20px] font-light tracking-tight border-b border-white/20 pb-1 group-hover:border-white transition-colors">
-              Get in touch &mdash; hello@girishlade.com
+              Get in touch &mdash; admin@ladestack.in
             </span>
           </a>
         </motion.div>
