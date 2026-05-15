@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { ArrowLeft, Award, Calendar, Building2, Layers, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Award, ExternalLink, MessageSquare, Quote } from 'lucide-react';
 import Link from 'next/link';
 import type { Project } from '@/lib/data';
 
@@ -12,25 +12,25 @@ interface ProjectDetailProps {
 
 export function ProjectDetail({ project }: ProjectDetailProps) {
   return (
-    <article>
-      {/* Back link */}
-      <div className="max-w-[1440px] mx-auto px-4 pt-12 pb-6">
+    <article className="bg-bg-primary">
+      {/* Back link - 32px height equivalent */}
+      <div className="max-w-[1440px] mx-auto px-4 h-12 flex items-center">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-[10px] text-text-secondary hover:text-text-primary transition-colors uppercase tracking-[0.1em]"
+          className="inline-flex items-center gap-2 text-meta text-text-secondary hover:text-text-primary transition-colors uppercase tracking-widest"
           data-cursor-hover
         >
-          <ArrowLeft size={12} />
-          Back to Portfolio
+          <ArrowLeft size={14} strokeWidth={1.5} />
+          Back to Index
         </Link>
       </div>
 
-      {/* Hero Image */}
+      {/* Hero Image - 70vh */}
       <motion.div
-        className="relative w-full h-[50vh] md:h-[70vh] overflow-hidden"
-        initial={{ opacity: 0, scale: 1.02 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+        className="relative w-full h-[60vh] md:h-[80vh] overflow-hidden border-y border-border"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
       >
         <Image
           src={project.image}
@@ -40,190 +40,219 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           priority
           sizes="100vw"
         />
+        <div className="absolute inset-0 bg-black/5" />
+        
+        {/* Floating Metadata */}
+        <div className="absolute bottom-12 left-12 text-white z-10 hidden md:block">
+          <span className="text-meta uppercase tracking-[0.3em] opacity-60 mb-4 block">Case Study</span>
+          <h1 className="text-[64px] font-light leading-none tracking-tight">
+            {project.title}
+          </h1>
+        </div>
       </motion.div>
 
-      {/* Content */}
-      <div className="max-w-[1440px] mx-auto px-4 py-10 md:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          {/* Main content */}
-          <div className="lg:col-span-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-            >
-              <span className="text-[9px] uppercase tracking-[0.2em] text-text-secondary">
-                {project.category}
-              </span>
-              <h1 className="text-[32px] md:text-[48px] font-light tracking-editorial mt-2 mb-4 font-[family-name:var(--font-inter-tight)]">
-                {project.title}
-              </h1>
-              <p className="text-[14px] leading-[1.7] text-text-secondary mb-8">
-                {project.overview}
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-            >
-              <div className="h-px bg-border my-8" />
-
-              <h2 className="text-[18px] font-light tracking-editorial mb-4 font-[family-name:var(--font-inter-tight)]">
-                The Challenge
-              </h2>
-              <p className="text-[14px] leading-[1.7] text-text-secondary mb-8">
-                {project.challenge}
-              </p>
-
-              <h2 className="text-[18px] font-light tracking-editorial mb-4 font-[family-name:var(--font-inter-tight)]">
-                The Process
-              </h2>
-              <p className="text-[14px] leading-[1.7] text-text-secondary mb-8">
-                {project.process}
-              </p>
-
-              <h2 className="text-[18px] font-light tracking-editorial mb-4 font-[family-name:var(--font-inter-tight)]">
-                The Solution
-              </h2>
-              <p className="text-[14px] leading-[1.7] text-text-secondary mb-8">
-                {project.solution}
-              </p>
-            </motion.div>
-
-            {/* Stats */}
-            <motion.div
-              className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border my-10"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.35 }}
-            >
-              {project.stats.map((stat, index) => (
-                <div key={index} className="bg-white p-4 md:p-5">
-                  <p className="text-[20px] md:text-[24px] font-light tracking-editorial font-[family-name:var(--font-inter-tight)]">
-                    {stat.value}
-                  </p>
-                  <p className="text-[9px] text-text-secondary uppercase tracking-[0.15em] mt-1">
-                    {stat.label}
-                  </p>
+      {/* Main Content Grid */}
+      <div className="max-w-[1440px] mx-auto px-4 py-24 md:py-32">
+        <div className="grid grid-cols-12 gap-x-3 gap-y-24">
+          
+          {/* Column 1: Project Info & Stats */}
+          <div className="col-span-12 lg:col-span-4">
+            <div className="sticky top-24 space-y-16">
+              {/* Info Block */}
+              <div>
+                <span className="text-meta uppercase tracking-[0.2em] text-text-secondary mb-6 block">Project Info</span>
+                <div className="space-y-4">
+                  <div className="flex justify-between border-b border-border pb-2">
+                    <span className="text-meta text-text-secondary uppercase">Client</span>
+                    <span className="text-title uppercase">{project.agency}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-border pb-2">
+                    <span className="text-meta text-text-secondary uppercase">Year</span>
+                    <span className="text-title uppercase">{project.year}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-border pb-2">
+                    <span className="text-meta text-text-secondary uppercase">Sector</span>
+                    <span className="text-title uppercase">{project.category}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-border pb-2">
+                    <span className="text-meta text-text-secondary uppercase">Role</span>
+                    <span className="text-title uppercase">Lead Developer</span>
+                  </div>
                 </div>
-              ))}
-            </motion.div>
+              </div>
 
-            {/* Timeline */}
-            {project.timeline && project.timeline.length > 0 && (
-              <motion.div
-                className="mt-10"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.45 }}
-              >
-                <h2 className="text-[18px] font-light tracking-editorial mb-6 font-[family-name:var(--font-inter-tight)]">
-                  Project Timeline
-                </h2>
-                <div className="space-y-0">
-                  {project.timeline.map((item, index) => (
-                    <div key={index} className="border-t border-border py-4">
-                      <div className="flex items-start gap-4">
-                        <span className="text-[10px] text-text-secondary whitespace-nowrap min-w-[80px]">
-                          {item.date}
-                        </span>
-                        <div>
-                          <h3 className="text-[12px] font-medium mb-1">{item.title}</h3>
-                          <p className="text-[12px] text-text-secondary leading-relaxed">
-                            {item.description}
-                          </p>
-                        </div>
+              {/* Judging Graph - Mock visualization */}
+              <div>
+                <span className="text-meta uppercase tracking-[0.2em] text-text-secondary mb-8 block">Project Score &mdash; {project.points}/100</span>
+                <div className="space-y-6">
+                  {[
+                    { label: 'Design', value: 92 },
+                    { label: 'Usability', value: 88 },
+                    { label: 'Creativity', value: 95 },
+                    { label: 'Content', value: 84 },
+                  ].map((item) => (
+                    <div key={item.label}>
+                      <div className="flex justify-between text-meta uppercase mb-2">
+                        <span>{item.label}</span>
+                        <span>{item.value}%</span>
+                      </div>
+                      <div className="h-0.5 bg-border w-full relative">
+                        <motion.div 
+                          className="absolute inset-y-0 left-0 bg-black"
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${item.value}%` }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 1, ease: "circOut" }}
+                        />
                       </div>
                     </div>
                   ))}
-                </div>
-              </motion.div>
-            )}
-          </div>
-
-          {/* Sidebar */}
-          <div className="lg:col-span-4">
-            <motion.div
-              className="lg:sticky lg:top-12"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              {/* Meta info */}
-              <div className="space-y-5 mb-8">
-                <div className="flex items-start gap-3">
-                  <Calendar size={14} className="text-text-secondary mt-0.5 flex-shrink-0" />
-                  <div>
-                    <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary">Date</p>
-                    <p className="text-[12px] mt-0.5">{project.month} {project.year}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Building2 size={14} className="text-text-secondary mt-0.5 flex-shrink-0" />
-                  <div>
-                    <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary">Agency</p>
-                    <p className="text-[12px] mt-0.5">{project.agency}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Award size={14} className="text-text-secondary mt-0.5 flex-shrink-0" />
-                  <div>
-                    <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary">Score</p>
-                    <p className="text-[12px] mt-0.5">{project.points}/100</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Layers size={14} className="text-text-secondary mt-0.5 flex-shrink-0" />
-                  <div>
-                    <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary">Technologies</p>
-                    <div className="flex flex-wrap gap-1.5 mt-1.5">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-[9px] px-2 py-0.5 border border-border text-text-secondary"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               </div>
 
               {/* Awards */}
               {project.awards.length > 0 && (
-                <div className="border-t border-border pt-5 mb-8">
-                  <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary mb-3">
-                    Awards & Recognition
-                  </p>
-                  <div className="space-y-2">
+                <div>
+                  <span className="text-meta uppercase tracking-[0.2em] text-text-secondary mb-6 block">Awards</span>
+                  <div className="flex flex-col gap-2">
                     {project.awards.map((award) => (
-                      <div key={award} className="flex items-center gap-2">
-                        <Award size={10} className="text-text-secondary" />
-                        <span className="text-[11px]">{award}</span>
+                      <div key={award} className="flex items-center gap-3 border-editorial p-3 bg-white">
+                        <Award size={14} strokeWidth={1.5} />
+                        <span className="text-title uppercase tracking-wider">{award}</span>
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              {/* Visit button */}
               <a
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border border-border px-4 py-2 text-[10px] uppercase tracking-[0.15em] hover:bg-hover transition-colors"
+                className="inline-flex items-center justify-center w-full border border-black py-4 text-meta uppercase tracking-[0.3em] hover:bg-black hover:text-white transition-all duration-300"
                 data-cursor-hover
               >
-                Visit Project
-                <ExternalLink size={10} />
+                Visit Live Site
+                <ExternalLink size={12} className="ml-2" />
               </a>
-            </motion.div>
+            </div>
+          </div>
+
+          {/* Column 2: Narrative & Details */}
+          <div className="col-span-12 lg:col-span-7 lg:col-start-6 space-y-32">
+            
+            {/* Overview */}
+            <section>
+              <h2 className="text-article-title font-light leading-[1.1] mb-12">
+                {project.overview}
+              </h2>
+              <div className="h-px bg-border mb-12" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div className="space-y-4">
+                  <span className="text-meta uppercase tracking-widest text-text-secondary">The Challenge</span>
+                  <p className="text-[15px] leading-[1.7] font-light">
+                    {project.challenge}
+                  </p>
+                </div>
+                <div className="space-y-4">
+                  <span className="text-meta uppercase tracking-widest text-text-secondary">The Solution</span>
+                  <p className="text-[15px] leading-[1.7] font-light">
+                    {project.solution}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Large Project Image 2 */}
+            <div className="aspect-[16/9] border-editorial overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-1000">
+              <Image
+                src={project.image}
+                alt="Detail"
+                fill
+                className="object-cover"
+              />
+            </div>
+
+            {/* Interview Block */}
+            <section className="bg-white p-12 md:p-20 border-editorial">
+              <Quote className="text-border mb-8" size={48} strokeWidth={0.5} />
+              <h3 className="text-[32px] md:text-[40px] font-light leading-tight mb-8">
+                &ldquo;We wanted to challenge the conventional grid and create a space that feels truly digital yet organic.&rdquo;
+              </h3>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-bg-primary border-editorial flex items-center justify-center">
+                  <span className="text-meta font-medium">GL</span>
+                </div>
+                <div>
+                  <p className="text-title uppercase tracking-wider">Girish Lade</p>
+                  <p className="text-meta text-text-secondary uppercase tracking-widest">Lead Creative Developer</p>
+                </div>
+              </div>
+            </section>
+
+            {/* Process & Technology */}
+            <section className="grid grid-cols-1 md:grid-cols-12 gap-12">
+              <div className="md:col-span-8">
+                <span className="text-meta uppercase tracking-widest text-text-secondary mb-6 block">Technology Stack</span>
+                <div className="flex flex-wrap gap-2">
+                  {project.technologies.map(tech => (
+                    <span key={tech} className="px-4 py-2 border-editorial text-meta uppercase tracking-widest bg-white">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="md:col-span-4">
+                <span className="text-meta uppercase tracking-widest text-text-secondary mb-6 block">Engagement</span>
+                <div className="space-y-4">
+                  {project.stats.slice(0, 2).map(stat => (
+                    <div key={stat.label}>
+                      <p className="text-[24px] font-light">{stat.value}</p>
+                      <p className="text-meta text-text-secondary uppercase">{stat.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Comments / Reviews Section */}
+            <section>
+              <div className="flex items-center gap-3 mb-12">
+                <MessageSquare size={16} strokeWidth={1.5} />
+                <span className="text-meta uppercase tracking-[0.2em] text-text-secondary">Community Reviews &mdash; 02</span>
+              </div>
+              <div className="space-y-12">
+                {[
+                  {
+                    name: "Sarah Jenkins",
+                    role: "Art Director, VOGUE",
+                    comment: "The fluidity of the interactions is unparalleled. It sets a new benchmark for editorial digital experiences."
+                  },
+                  {
+                    name: "David Rossi",
+                    role: "Product Lead, NIKE",
+                    comment: "A perfect blend of aesthetic precision and functional depth. The performance is especially impressive given the visual richness."
+                  }
+                ].map((review, i) => (
+                  <div key={i} className="border-t border-border pt-8">
+                    <p className="text-[18px] font-light leading-relaxed mb-6 italic">
+                      &ldquo;{review.comment}&rdquo;
+                    </p>
+                    <div className="flex justify-between items-end">
+                      <div>
+                        <p className="text-title uppercase tracking-wider">{review.name}</p>
+                        <p className="text-meta text-text-secondary uppercase tracking-widest">{review.role}</p>
+                      </div>
+                      <span className="text-meta text-text-secondary opacity-30">MAY 2026</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
           </div>
         </div>
       </div>
     </article>
   );
 }
+
