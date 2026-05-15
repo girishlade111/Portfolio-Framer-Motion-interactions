@@ -10,64 +10,69 @@ interface RecommendationGridProps {
 }
 
 export function RecommendationGrid({ projects }: RecommendationGridProps) {
-  const recommended = projects.slice(0, 6);
+  const recommended = projects.slice(0, 8);
 
   return (
-    <section className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 py-20 md:py-32">
+    <section className="max-w-[1440px] mx-auto py-16 md:py-24">
       <motion.div
-        className="mb-12"
-        initial={{ opacity: 0, y: 40 }}
+        className="mb-6 px-4"
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.5 }}
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-3xl md:text-4xl font-thin tracking-editorial">
+          <h2 className="text-[20px] md:text-[24px] font-light tracking-editorial font-[family-name:var(--font-inter-tight)]">
             More Projects
           </h2>
           <Link
             href="#portfolio"
-            className="text-xs uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors"
+            className="text-[9px] uppercase tracking-[0.15em] text-text-secondary hover:text-text-primary transition-colors"
             data-cursor-hover
           >
             View All
           </Link>
         </div>
-        <div className="h-px bg-border mt-6" />
+        <div className="h-px bg-border mt-4" />
       </motion.div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
-        {recommended.map((project, index) => (
-          <motion.div
-            key={project.slug}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.08 }}
-          >
-            <Link href={`/project/${project.slug}`} className="group block" data-cursor-hover>
-              <div className="relative aspect-square overflow-hidden bg-bg-dark mb-3">
-                <motion.div
-                  className="w-full h-full"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.4 }}
-                >
-                  <Image
-                    src={project.thumbnail}
-                    alt={project.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 16vw"
-                  />
-                </motion.div>
-              </div>
-              <h4 className="text-sm font-medium group-hover:text-text-secondary transition-colors truncate">
-                {project.title}
-              </h4>
-              <p className="text-xs text-text-secondary mt-1">{project.category}</p>
-            </Link>
-          </motion.div>
-        ))}
+      {/* Horizontal scrolling cards */}
+      <div className="scroll-container">
+        <div className="flex gap-3 px-4 pb-4" style={{ width: 'max-content' }}>
+          {recommended.map((project, index) => (
+            <motion.div
+              key={project.slug}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.03 }}
+              className="flex-shrink-0"
+              style={{ width: 160 }}
+            >
+              <Link href={`/project/${project.slug}`} className="group block" data-cursor-hover>
+                <div className="relative overflow-hidden bg-bg-dark mb-2" style={{ width: 160, height: 90 }}>
+                  <motion.div
+                    className="w-full h-full"
+                    whileHover={{ scale: 1.015 }}
+                    transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+                  >
+                    <Image
+                      src={project.thumbnail}
+                      alt={project.title}
+                      fill
+                      className="object-cover"
+                      sizes="160px"
+                    />
+                  </motion.div>
+                </div>
+                <h4 className="text-[10px] font-medium group-hover:opacity-70 transition-opacity duration-500 truncate">
+                  {project.title}
+                </h4>
+                <p className="text-[9px] text-text-secondary mt-0.5">{project.category}</p>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

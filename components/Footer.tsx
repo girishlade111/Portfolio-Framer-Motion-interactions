@@ -1,49 +1,46 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Code, Globe, AtSign, Mail, ArrowUpRight } from 'lucide-react';
-import { MagneticButton } from './MagneticButton';
+import { ArrowUpRight } from 'lucide-react';
 
 const socialLinks = [
-  { icon: Code, label: 'GitHub', href: 'https://github.com/girishlade111' },
-  { icon: Globe, label: 'LinkedIn', href: 'https://linkedin.com' },
-  { icon: AtSign, label: 'Twitter', href: 'https://twitter.com' },
-  { icon: Mail, label: 'Email', href: 'mailto:hello@girishlade.com' },
+  { label: 'Twitter', href: 'https://twitter.com/girishlade' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/girishlade' },
+  { label: 'Email', href: 'mailto:hello@girishlade.com' },
 ];
 
 export function Footer() {
   return (
-    <footer className="bg-bg-dark text-white">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16">
+    <footer className="bg-bg-dark text-white" style={{ minHeight: 140 }}>
+      <div className="max-w-[1440px] mx-auto px-4 py-10 md:py-14">
         {/* CTA Section */}
         <motion.div
-          className="py-20 md:py-32 border-b border-white/10"
-          initial={{ opacity: 0, y: 80 }}
+          className="mb-8"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.5 }}
         >
-          <div className="max-w-2xl">
-            <span className="text-xs uppercase tracking-widest text-white/40">Let&apos;s Connect</span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-thin tracking-editorial mt-4 mb-8">
-              Have a project in mind?
-            </h2>
-            <MagneticButton className="border border-white/20 px-8 py-4 text-sm font-medium tracking-wider uppercase text-white hover:bg-white hover:text-bg-dark transition-colors">
-              <span className="flex items-center gap-2">
-                Start a Conversation
-                <ArrowUpRight size={16} />
-              </span>
-            </MagneticButton>
-          </div>
+          <h2 className="text-[32px] md:text-[48px] font-light tracking-editorial font-[family-name:var(--font-inter-tight)]">
+            Have a project in mind?
+          </h2>
+          <a
+            href="mailto:hello@girishlade.com"
+            className="inline-flex items-center gap-1.5 mt-4 text-[10px] uppercase tracking-[0.15em] text-white/60 hover:text-white transition-colors"
+            data-cursor-hover
+          >
+            Start a Conversation
+            <ArrowUpRight size={12} />
+          </a>
         </motion.div>
 
-        {/* Links */}
+        {/* Social links */}
         <motion.div
-          className="py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+          className="flex items-center gap-6 mb-6"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
         >
           {socialLinks.map((link) => (
             <a
@@ -51,22 +48,20 @@ export function Footer() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 text-sm text-white/60 hover:text-white transition-colors group"
+              className="text-[10px] text-white/40 hover:text-white transition-colors tracking-[0.1em] uppercase"
               data-cursor-hover
             >
-              <link.icon size={16} strokeWidth={1.5} />
-              <span>{link.label}</span>
-              <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity ml-auto" />
+              {link.label}
             </a>
           ))}
         </motion.div>
 
-        {/* Bottom */}
-        <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/30 tracking-wider">
+        {/* Bottom metadata */}
+        <div className="border-t border-white/[0.06] pt-4 flex flex-col md:flex-row items-center justify-between gap-2">
+          <p className="text-[9px] text-white/30 tracking-[0.1em]">
             &copy; 2026 Girish Lade. All rights reserved.
           </p>
-          <p className="text-xs text-white/30 tracking-wider">
+          <p className="text-[9px] text-white/30 tracking-[0.1em]">
             Designed & Developed with precision.
           </p>
         </div>
