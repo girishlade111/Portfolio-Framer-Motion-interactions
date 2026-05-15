@@ -23,6 +23,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: '/',
       },
     ],
-    sitemap: 'https://girishlade.com/sitemap.xml',
+    sitemap: 'https://ladestack.in/sitemap.xml',
   };
 }

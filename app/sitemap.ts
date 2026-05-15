@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { projects } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://girishlade.com';
+  const baseUrl = 'https://ladestack.in';
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
