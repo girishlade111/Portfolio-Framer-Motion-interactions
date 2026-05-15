@@ -1,14 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Instagram, Linkedin, Github, Terminal, Mail } from 'lucide-react';
 
 const socialLinks = [
-  { label: 'Instagram', href: 'https://www.instagram.com/girish_lade_/' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/girish-lade-075bba201/' },
-  { label: 'GitHub', href: 'https://github.com/girishlade111' },
-  { label: 'Codepen', href: 'https://codepen.io/Girish-Lade-the-looper' },
-  { label: 'Email', href: 'mailto:admin@ladestack.in' },
+  { label: 'Instagram', href: 'https://www.instagram.com/girish_lade_/', icon: Instagram },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/girish-lade-075bba201/', icon: Linkedin },
+  { label: 'GitHub', href: 'https://github.com/girishlade111', icon: Github },
+  { label: 'Codepen', href: 'https://codepen.io/Girish-Lade-the-looper', icon: Terminal },
+  { label: 'Email', href: 'mailto:admin@ladestack.in', icon: Mail },
 ];
 
 export function Footer() {
@@ -45,16 +45,17 @@ export function Footer() {
           <div className="h-px bg-white/10 mb-12" />
           <div className="grid grid-cols-12 gap-8">
             <div className="col-span-12 md:col-span-6 lg:col-span-8">
-              <div className="flex flex-wrap gap-x-16 gap-y-6">
+              <div className="flex flex-wrap gap-x-12 gap-y-6">
                 {socialLinks.map((link) => (
                   <a
                     key={link.label}
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-meta text-white/50 hover:text-white transition-colors tracking-[0.2em] uppercase"
+                    className="flex items-center gap-2 text-meta text-white/50 hover:text-white transition-colors tracking-[0.2em] uppercase"
                     data-cursor-hover
                   >
+                    <link.icon size={12} strokeWidth={1.5} />
                     {link.label}
                   </a>
                 ))}
