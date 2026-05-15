@@ -6,7 +6,7 @@ import { Footer } from '@/components/Footer';
 import { RecommendationGrid } from '@/components/RecommendationGrid';
 import type { Metadata } from 'next';
 
-const SITE_URL = 'https://girishlade.com';
+const SITE_URL = 'https://ladestack.in';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
