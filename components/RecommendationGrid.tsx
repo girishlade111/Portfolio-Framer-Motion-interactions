@@ -67,7 +67,7 @@ export function RecommendationGrid({ projects }: RecommendationGridProps) {
                     />
                   </motion.div>
                 </div>
-                <h4 className="text-title font-medium group-hover:opacity-70 transition-opacity duration-300 truncate uppercase">
+                <h4 className="text-title font-normal group-hover:opacity-70 transition-opacity duration-300 truncate uppercase">
                   {project.title}
                 </h4>
                 <div className="flex justify-between items-center mt-1">
