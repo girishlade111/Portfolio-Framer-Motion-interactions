@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, useMotionValueEvent, useScroll, AnimatePresence } from 'framer-motion';
-import { Menu, Search } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { SidebarMenu } from './SidebarMenu';
 
 export function Navbar() {
@@ -34,70 +34,78 @@ export function Navbar() {
   return (
     <>
       <motion.nav
-        className="fixed top-0 left-0 right-0 z-50 bg-bg-nav border-b border-border"
-        animate={{ y: hidden ? -100 : 0 }}
-        transition={{ duration: 0.3, ease: 'easeInOut' }}
-        style={{ height: 32 }}
+        className="fixed top-0 left-0 right-0 z-50 bg-bg-primary/80 backdrop-blur-md border-b border-border h-8"
+        animate={{ y: hidden && !isMenuOpen ? -32 : 0 }}
+        transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
       >
-        <div className="max-w-[1440px] mx-auto px-4 h-full flex items-center justify-between">
-          {/* Left: logo, menu, search */}
-          <div className="flex items-center gap-3">
-            <a href="/" className="text-[10px] font-medium tracking-[0.15em] uppercase" data-cursor-hover>
-              Portfolio
-            </a>
+        <div className="max-w-[1440px] mx-auto px-4 h-full flex items-center justify-between relative">
+          {/* Left: Menu & Search */}
+          <div className="flex items-center gap-4">
             <button
               onClick={() => setIsMenuOpen(true)}
-              className="p-0.5"
+              className="flex items-center gap-2 group"
               data-cursor-hover
-              aria-label="Open menu"
             >
-              <Menu size={13} strokeWidth={1.2} />
+              <Menu size={14} strokeWidth={1.5} className="group-hover:opacity-50 transition-opacity" />
+              <span className="text-meta uppercase tracking-widest hidden sm:block">Menu</span>
             </button>
+            <div className="h-3 w-px bg-border hidden sm:block" />
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
-              className="p-0.5"
+              className="flex items-center gap-2 group"
               data-cursor-hover
-              aria-label="Search"
             >
-              <Search size={13} strokeWidth={1.2} />
+              <Search size={14} strokeWidth={1.5} className="group-hover:opacity-50 transition-opacity" />
+              <span className="text-meta uppercase tracking-widest hidden sm:block">Search</span>
             </button>
-            <AnimatePresence>
-              {isSearchOpen && (
-                <motion.div
-                  initial={{ width: 0, opacity: 0 }}
-                  animate={{ width: 160, opacity: 1 }}
-                  exit={{ width: 0, opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="overflow-hidden"
-                >
-                  <input
-                    type="text"
-                    placeholder="Search..."
-                    className="w-full text-[10px] bg-transparent border-b border-text-primary outline-none py-0.5 placeholder:text-text-secondary"
-                    autoFocus
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
 
-          {/* Center: page title */}
-          <div className="absolute left-1/2 -translate-x-1/2 hidden md:block">
-            <span className="text-[10px] tracking-[0.2em] uppercase text-text-secondary">
+          {/* Center: Title */}
+          <div className="absolute left-1/2 -translate-x-1/2">
+            <a href="/" className="text-title font-medium tracking-[0.3em] uppercase" data-cursor-hover>
+              Portfolio &mdash; 2026
+            </a>
+          </div>
+
+          {/* Right: Metadata */}
+          <div className="flex items-center gap-4">
+            <span className="text-meta uppercase tracking-widest text-text-secondary hidden md:block">
               Selected Works
             </span>
-          </div>
-
-          {/* Right: user name */}
-          <div className="flex items-center">
+            <div className="h-3 w-px bg-border hidden md:block" />
             <a
               href="/"
-              className="text-[10px] font-medium tracking-[0.12em] uppercase text-text-secondary hover:text-text-primary transition-colors"
+              className="text-meta font-medium tracking-widest uppercase hover:opacity-50 transition-opacity"
               data-cursor-hover
             >
               Girish Lade
             </a>
           </div>
+
+          {/* Search Overlay Mini */}
+          <AnimatePresence>
+            {isSearchOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                className="absolute top-8 left-0 right-0 bg-white border-b border-border p-4 shadow-xl"
+              >
+                <div className="max-w-[1440px] mx-auto flex items-center gap-4">
+                  <Search size={16} className="text-text-secondary" />
+                  <input
+                    type="text"
+                    placeholder="Search projects, awards, articles..."
+                    className="flex-1 bg-transparent border-none outline-none text-[14px] font-light placeholder:text-text-secondary/50"
+                    autoFocus
+                  />
+                  <button onClick={() => setIsSearchOpen(false)}>
+                    <X size={16} className="text-text-secondary" />
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </motion.nav>
 
@@ -107,3 +115,4 @@ export function Navbar() {
     </>
   );
 }
+

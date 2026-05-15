@@ -1,16 +1,16 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { X, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 
 const navItems = [
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Awards', href: '#awards' },
-  { label: 'Blog', href: '#blog' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Index', href: '/' },
+  { label: 'Works', href: '#portfolio' },
+  { label: 'Awards', href: '#' },
+  { label: 'Journal', href: '#' },
+  { label: 'Studio', href: '#' },
+  { label: 'Contact', href: '#' },
 ];
 
 const containerVariants = {
@@ -19,7 +19,7 @@ const containerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.03,
-      delayChildren: 0.15,
+      delayChildren: 0.1,
     },
   },
   exit: {
@@ -32,26 +32,17 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 40 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as const },
+    transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] as const },
   },
   exit: {
     opacity: 0,
-    y: -10,
-    transition: { duration: 0.3 },
+    y: -20,
+    transition: { duration: 0.4 },
   },
-};
-
-const letterVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: 0.2 + i * 0.03, duration: 0.4, ease: [0.25, 0.1, 0.25, 1] as const },
-  }),
 };
 
 interface SidebarMenuProps {
@@ -61,93 +52,93 @@ interface SidebarMenuProps {
 export function SidebarMenu({ onClose }: SidebarMenuProps) {
   return (
     <motion.div
-      className="fixed inset-0 z-[60] bg-white"
-      initial={{ clipPath: 'inset(0 0 100% 0)' }}
-      animate={{ clipPath: 'inset(0 0 0% 0)' }}
-      exit={{ clipPath: 'inset(0 0 100% 0)' }}
-      transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+      className="fixed inset-0 z-[60] bg-white flex flex-col"
+      initial={{ y: '-100%' }}
+      animate={{ y: 0 }}
+      exit={{ y: '-100%' }}
+      transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
     >
-      <div className="max-w-[1440px] mx-auto px-4 h-full flex flex-col">
-        {/* Header */}
-        <div className="h-8 flex items-center justify-between border-b border-border">
-          <span className="text-[10px] tracking-[0.15em] uppercase">Menu</span>
-          <button onClick={onClose} className="p-0.5" data-cursor-hover aria-label="Close menu">
-            <X size={13} strokeWidth={1.2} />
-          </button>
-        </div>
+      {/* Top Bar */}
+      <div className="h-8 flex items-center justify-between px-4 border-b border-border">
+        <span className="text-meta uppercase tracking-[0.2em]">Navigation</span>
+        <button onClick={onClose} className="flex items-center gap-2 group" data-cursor-hover>
+          <span className="text-meta uppercase tracking-widest group-hover:opacity-50 transition-opacity">Close</span>
+          <X size={14} strokeWidth={1.5} />
+        </button>
+      </div>
 
-        {/* Content */}
-        <div className="flex-1 flex flex-col lg:flex-row items-start lg:items-center justify-between py-12 lg:py-0">
-          {/* Nav Items */}
-          <motion.nav
-            className="flex flex-col gap-1 lg:gap-2"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-          >
-            {navItems.map((item) => (
-              <motion.a
-                key={item.label}
-                href={item.href}
-                className="group relative overflow-hidden"
-                variants={itemVariants}
-                onClick={onClose}
-                data-cursor-hover
-              >
-                <div className="flex overflow-hidden">
-                  {item.label.split('').map((letter, i) => (
-                    <motion.span
-                      key={i}
-                      custom={i}
-                      variants={letterVariants}
-                      initial="hidden"
-                      animate="visible"
-                      className="text-[40px] md:text-[56px] lg:text-[72px] font-light tracking-editorial leading-none font-[family-name:var(--font-inter-tight)]"
-                    >
-                      {letter}
-                    </motion.span>
-                  ))}
-                </div>
-                <span className="absolute bottom-0 left-0 w-0 h-px bg-text-primary group-hover:w-full transition-all duration-500" />
-              </motion.a>
-            ))}
-          </motion.nav>
+      <div className="flex-1 flex flex-col md:grid md:grid-cols-12 max-w-[1440px] mx-auto w-full px-4 py-12 md:py-0">
+        {/* Left Side: Navigation */}
+        <motion.nav
+          className="col-span-12 md:col-span-7 flex flex-col justify-center gap-1"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+        >
+          {navItems.map((item, i) => (
+            <motion.a
+              key={item.label}
+              href={item.href}
+              variants={itemVariants}
+              onClick={onClose}
+              className="group flex items-baseline gap-6"
+              data-cursor-hover
+            >
+              <span className="text-meta text-text-secondary/40 font-medium">0{i + 1}</span>
+              <span className="text-[48px] md:text-[80px] lg:text-[110px] font-light leading-[0.9] tracking-[-0.04em] group-hover:translate-x-4 transition-transform duration-500 group-hover:italic">
+                {item.label}
+              </span>
+            </motion.a>
+          ))}
+        </motion.nav>
 
-          {/* Right side */}
+        {/* Right Side: Featured & Info */}
+        <div className="col-span-12 md:col-span-4 md:col-start-9 flex flex-col justify-center mt-12 md:mt-0">
           <motion.div
-            className="mt-8 lg:mt-0 lg:ml-16 flex flex-col gap-6"
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
           >
-            <div className="w-full lg:w-64">
-              <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary mb-3">Featured Project</p>
-              <div className="aspect-[4/3] bg-bg-dark overflow-hidden mb-3">
-                <img
-                  src="https://picsum.photos/seed/featured/400/300"
-                  alt="Featured project"
-                  className="w-full h-full object-cover opacity-90"
-                />
+            <span className="text-meta uppercase tracking-[0.2em] text-text-secondary block mb-6">Featured Project</span>
+            <div className="aspect-[4/5] bg-bg-primary border-editorial overflow-hidden relative group mb-6">
+              <Image
+                src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800"
+                alt="Featured"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+            </div>
+            <div className="flex justify-between items-start">
+              <div>
+                <h3 className="text-title font-medium uppercase tracking-wider mb-1">Ether Vision</h3>
+                <p className="text-meta text-text-secondary">Spatial Computing &mdash; 2026</p>
               </div>
-              <h3 className="text-[12px] font-medium mb-0.5">Aurora Dashboard</h3>
-              <p className="text-[10px] text-text-secondary">Real-time analytics platform</p>
+              <ArrowRight size={14} className="text-text-secondary" />
             </div>
           </motion.div>
         </div>
+      </div>
 
-        {/* Footer */}
-        <motion.div
-          className="h-8 flex items-center border-t border-border"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-        >
-          <p className="text-[9px] text-text-secondary tracking-[0.1em]">
-            &copy; 2026 Girish Lade. All rights reserved.
-          </p>
-        </motion.div>
+      {/* Bottom Bar */}
+      <div className="h-16 md:h-24 border-t border-border flex items-center justify-between px-4">
+        <div className="flex items-center gap-12">
+          <a href="#" className="text-meta uppercase tracking-widest hover:opacity-50 transition-opacity" data-cursor-hover>
+            Sign In
+          </a>
+          <div className="h-3 w-px bg-border" />
+          <div className="flex gap-8">
+            <a href="#" className="text-meta uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-cursor-hover>TW</a>
+            <a href="#" className="text-meta uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-cursor-hover>LI</a>
+            <a href="#" className="text-meta uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-cursor-hover>IG</a>
+          </div>
+        </div>
+        <button className="h-10 md:h-12 border border-border px-8 text-meta uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-all duration-300" data-cursor-hover>
+          Start a Project
+        </button>
       </div>
     </motion.div>
   );
 }
+

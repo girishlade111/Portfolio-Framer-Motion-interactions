@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const socialLinks = [
   { label: 'Twitter', href: 'https://twitter.com/girishlade' },
@@ -11,61 +11,68 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-bg-dark text-white" style={{ minHeight: 140 }}>
-      <div className="max-w-[1440px] mx-auto px-4 py-10 md:py-14">
-        {/* CTA Section */}
+    <footer className="bg-bg-dark text-white overflow-hidden">
+      <div className="max-w-[1440px] mx-auto px-4 pt-32 pb-12 flex flex-col justify-between" style={{ minHeight: 600 }}>
+        {/* Large CTA Section */}
         <motion.div
-          className="mb-8"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <h2 className="text-[32px] md:text-[48px] font-light tracking-editorial font-[family-name:var(--font-inter-tight)]">
+          <span className="text-meta uppercase tracking-[0.3em] text-white/40 mb-8 block">Project Inquiry</span>
+          <h2 className="text-footer-cta font-light tracking-[-0.04em] max-w-4xl leading-[0.95]">
             Have a project in mind?
           </h2>
           <a
             href="mailto:hello@girishlade.com"
-            className="inline-flex items-center gap-1.5 mt-4 text-[10px] uppercase tracking-[0.15em] text-white/60 hover:text-white transition-colors"
+            className="group flex items-center gap-6 mt-16"
             data-cursor-hover
           >
-            Start a Conversation
-            <ArrowUpRight size={12} />
+            <div className="w-16 h-16 border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500">
+              <ArrowRight size={24} className="group-hover:translate-x-1 transition-transform" />
+            </div>
+            <span className="text-[20px] font-light tracking-tight border-b border-white/20 pb-1 group-hover:border-white transition-colors">
+              Get in touch &mdash; hello@girishlade.com
+            </span>
           </a>
         </motion.div>
 
-        {/* Social links */}
-        <motion.div
-          className="flex items-center gap-6 mb-6"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          {socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[10px] text-white/40 hover:text-white transition-colors tracking-[0.1em] uppercase"
-              data-cursor-hover
-            >
-              {link.label}
-            </a>
-          ))}
-        </motion.div>
-
-        {/* Bottom metadata */}
-        <div className="border-t border-white/[0.06] pt-4 flex flex-col md:flex-row items-center justify-between gap-2">
-          <p className="text-[9px] text-white/30 tracking-[0.1em]">
-            &copy; 2026 Girish Lade. All rights reserved.
-          </p>
-          <p className="text-[9px] text-white/30 tracking-[0.1em]">
-            Designed & Developed with precision.
-          </p>
+        {/* Bottom Section */}
+        <div className="mt-32">
+          <div className="h-px bg-white/10 mb-12" />
+          <div className="grid grid-cols-12 gap-8">
+            <div className="col-span-12 md:col-span-6 lg:col-span-8">
+              <div className="flex flex-wrap gap-x-16 gap-y-6">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-meta text-white/50 hover:text-white transition-colors tracking-[0.2em] uppercase"
+                    data-cursor-hover
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col items-start md:items-end justify-between">
+              <p className="text-meta text-white/30 tracking-[0.1em] uppercase">
+                &copy; 2026 Girish Lade &middot; Precision Design
+              </p>
+              <button 
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="text-meta text-white/30 hover:text-white transition-colors mt-4 md:mt-0 uppercase tracking-widest"
+              >
+                Back to Top &uarr;
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
   );
 }
+
