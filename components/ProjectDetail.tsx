@@ -14,13 +14,13 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
   return (
     <article>
       {/* Back link */}
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 pt-24 pb-8">
+      <div className="max-w-[1440px] mx-auto px-4 pt-12 pb-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-text-primary transition-colors"
+          className="inline-flex items-center gap-1.5 text-[10px] text-text-secondary hover:text-text-primary transition-colors uppercase tracking-[0.1em]"
           data-cursor-hover
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={12} />
           Back to Portfolio
         </Link>
       </div>
@@ -28,9 +28,9 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
       {/* Hero Image */}
       <motion.div
         className="relative w-full h-[50vh] md:h-[70vh] overflow-hidden"
-        initial={{ opacity: 0, scale: 1.05 }}
+        initial={{ opacity: 0, scale: 1.02 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+        transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
       >
         <Image
           src={project.image}
@@ -40,231 +40,188 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           priority
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
       </motion.div>
 
       {/* Content */}
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16 py-12 md:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+      <div className="max-w-[1440px] mx-auto px-4 py-10 md:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           {/* Main content */}
           <div className="lg:col-span-8">
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
             >
-              <span className="text-xs uppercase tracking-widest text-text-secondary">
+              <span className="text-[9px] uppercase tracking-[0.2em] text-text-secondary">
                 {project.category}
               </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-thin tracking-editorial mt-4 mb-6">
+              <h1 className="text-[32px] md:text-[48px] font-light tracking-editorial mt-2 mb-4 font-[family-name:var(--font-inter-tight)]">
                 {project.title}
               </h1>
-              <p className="text-lg text-text-secondary leading-relaxed max-w-2xl">
-                {project.description}
+              <p className="text-[14px] leading-[1.7] text-text-secondary mb-8">
+                {project.overview}
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
+            >
+              <div className="h-px bg-border my-8" />
+
+              <h2 className="text-[18px] font-light tracking-editorial mb-4 font-[family-name:var(--font-inter-tight)]">
+                The Challenge
+              </h2>
+              <p className="text-[14px] leading-[1.7] text-text-secondary mb-8">
+                {project.challenge}
+              </p>
+
+              <h2 className="text-[18px] font-light tracking-editorial mb-4 font-[family-name:var(--font-inter-tight)]">
+                The Process
+              </h2>
+              <p className="text-[14px] leading-[1.7] text-text-secondary mb-8">
+                {project.process}
+              </p>
+
+              <h2 className="text-[18px] font-light tracking-editorial mb-4 font-[family-name:var(--font-inter-tight)]">
+                The Solution
+              </h2>
+              <p className="text-[14px] leading-[1.7] text-text-secondary mb-8">
+                {project.solution}
               </p>
             </motion.div>
 
             {/* Stats */}
             <motion.div
-              className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border mt-16 mb-16 md:mb-24"
-              initial={{ opacity: 0, y: 40 }}
+              className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border my-10"
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+              transition={{ duration: 0.5, delay: 0.35 }}
             >
               {project.stats.map((stat, index) => (
-                <div key={index} className="bg-white p-6 text-center">
-                  <p className="text-3xl md:text-4xl font-thin tracking-editorial mb-2">
+                <div key={index} className="bg-white p-4 md:p-5">
+                  <p className="text-[20px] md:text-[24px] font-light tracking-editorial font-[family-name:var(--font-inter-tight)]">
                     {stat.value}
                   </p>
-                  <p className="text-xs text-text-secondary uppercase tracking-widest">
+                  <p className="text-[9px] text-text-secondary uppercase tracking-[0.15em] mt-1">
                     {stat.label}
                   </p>
                 </div>
               ))}
             </motion.div>
 
-            {/* Sections */}
-            {[
-              { title: 'Overview', content: project.overview },
-              { title: 'Challenge', content: project.challenge },
-              { title: 'Process', content: project.process },
-              { title: 'Solution', content: project.solution },
-            ].map((section, index) => (
-              <motion.section
-                key={section.title}
-                className="mb-16 md:mb-24"
-                initial={{ opacity: 0, y: 80 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-100px' }}
-                transition={{ duration: 0.8 }}
+            {/* Timeline */}
+            {project.timeline && project.timeline.length > 0 && (
+              <motion.div
+                className="mt-10"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.45 }}
               >
-                <div className="flex items-center gap-4 mb-6">
-                  <span className="text-xs text-text-secondary font-mono">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h2 className="text-2xl md:text-3xl font-thin tracking-editorial">
-                    {section.title}
-                  </h2>
+                <h2 className="text-[18px] font-light tracking-editorial mb-6 font-[family-name:var(--font-inter-tight)]">
+                  Project Timeline
+                </h2>
+                <div className="space-y-0">
+                  {project.timeline.map((item, index) => (
+                    <div key={index} className="border-t border-border py-4">
+                      <div className="flex items-start gap-4">
+                        <span className="text-[10px] text-text-secondary whitespace-nowrap min-w-[80px]">
+                          {item.date}
+                        </span>
+                        <div>
+                          <h3 className="text-[12px] font-medium mb-1">{item.title}</h3>
+                          <p className="text-[12px] text-text-secondary leading-relaxed">
+                            {item.description}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div className="h-px bg-border mb-8" />
-                <p className="text-base leading-relaxed text-text-secondary max-w-3xl">
-                  {section.content}
-                </p>
-
-                {/* Image between sections */}
-                {index < 3 && (
-                  <div className="relative aspect-[16/9] mt-12 overflow-hidden bg-bg-dark">
-                    <Image
-                      src={`https://picsum.photos/seed/${project.slug}-${index}/1200/675`}
-                      alt={`${project.title} - ${section.title}`}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 75vw"
-                    />
-                  </div>
-                )}
-              </motion.section>
-            ))}
-
-            {/* Technology Stack */}
-            <motion.section
-              className="mb-16 md:mb-24"
-              initial={{ opacity: 0, y: 80 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <div className="flex items-center gap-4 mb-6">
-                <span className="text-xs text-text-secondary font-mono">05</span>
-                <h2 className="text-2xl md:text-3xl font-thin tracking-editorial">
-                  Technology Stack
-                </h2>
-              </div>
-              <div className="h-px bg-border mb-8" />
-              <div className="flex flex-wrap gap-3">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-4 py-2 border border-border text-sm text-text-secondary"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </motion.section>
-
-            {/* Judging Evolution / Timeline */}
-            <motion.section
-              initial={{ opacity: 0, y: 80 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <div className="flex items-center gap-4 mb-6">
-                <span className="text-xs text-text-secondary font-mono">06</span>
-                <h2 className="text-2xl md:text-3xl font-thin tracking-editorial">
-                  Timeline
-                </h2>
-              </div>
-              <div className="h-px bg-border mb-8" />
-              <div className="space-y-0">
-                {project.timeline.map((item, index) => (
-                  <motion.div
-                    key={index}
-                    className="grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-border"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                  >
-                    <div className="md:col-span-3">
-                      <span className="text-sm text-text-secondary">{item.date}</span>
-                    </div>
-                    <div className="md:col-span-3">
-                      <span className="text-sm font-medium">{item.title}</span>
-                    </div>
-                    <div className="md:col-span-6">
-                      <span className="text-sm text-text-secondary">{item.description}</span>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.section>
+              </motion.div>
+            )}
           </div>
 
           {/* Sidebar */}
-          <aside className="lg:col-span-4">
-            <div className="lg:sticky lg:top-24 space-y-8">
-              <motion.div
-                className="border border-border p-6 space-y-6"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-              >
-                <div className="flex items-center gap-3">
-                  <Building2 size={16} className="text-text-secondary" />
+          <div className="lg:col-span-4">
+            <motion.div
+              className="lg:sticky lg:top-12"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              {/* Meta info */}
+              <div className="space-y-5 mb-8">
+                <div className="flex items-start gap-3">
+                  <Calendar size={14} className="text-text-secondary mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="text-xs text-text-secondary uppercase tracking-widest">Agency</p>
-                    <p className="text-sm font-medium mt-1">{project.agency}</p>
+                    <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary">Date</p>
+                    <p className="text-[12px] mt-0.5">{project.month} {project.year}</p>
                   </div>
                 </div>
-
-                <div className="h-px bg-border" />
-
-                <div className="flex items-center gap-3">
-                  <Calendar size={16} className="text-text-secondary" />
+                <div className="flex items-start gap-3">
+                  <Building2 size={14} className="text-text-secondary mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="text-xs text-text-secondary uppercase tracking-widest">Date</p>
-                    <p className="text-sm font-medium mt-1">{project.month} {project.year}</p>
+                    <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary">Agency</p>
+                    <p className="text-[12px] mt-0.5">{project.agency}</p>
                   </div>
                 </div>
-
-                <div className="h-px bg-border" />
-
-                <div className="flex items-center gap-3">
-                  <Layers size={16} className="text-text-secondary" />
+                <div className="flex items-start gap-3">
+                  <Award size={14} className="text-text-secondary mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="text-xs text-text-secondary uppercase tracking-widest">Category</p>
-                    <p className="text-sm font-medium mt-1">{project.category}</p>
+                    <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary">Score</p>
+                    <p className="text-[12px] mt-0.5">{project.points}/100</p>
                   </div>
                 </div>
-
-                <div className="h-px bg-border" />
-
-                <div className="flex items-center gap-3">
-                  <Award size={16} className="text-text-secondary" />
+                <div className="flex items-start gap-3">
+                  <Layers size={14} className="text-text-secondary mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="text-xs text-text-secondary uppercase tracking-widest">Points</p>
-                    <p className="text-sm font-medium mt-1">{project.points} / 100</p>
+                    <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary">Technologies</p>
+                    <div className="flex flex-wrap gap-1.5 mt-1.5">
+                      {project.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-[9px] px-2 py-0.5 border border-border text-text-secondary"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
+              </div>
 
-                {/* Awards */}
-                <div className="h-px bg-border" />
-                <div>
-                  <p className="text-xs text-text-secondary uppercase tracking-widest mb-3">Awards</p>
+              {/* Awards */}
+              {project.awards.length > 0 && (
+                <div className="border-t border-border pt-5 mb-8">
+                  <p className="text-[9px] uppercase tracking-[0.15em] text-text-secondary mb-3">
+                    Awards & Recognition
+                  </p>
                   <div className="space-y-2">
                     {project.awards.map((award) => (
                       <div key={award} className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 bg-accent rounded-full" />
-                        <span className="text-sm">{award}</span>
+                        <Award size={10} className="text-text-secondary" />
+                        <span className="text-[11px]">{award}</span>
                       </div>
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              )}
 
-              {/* Related link */}
+              {/* Visit button */}
               <a
                 href="#"
-                className="flex items-center justify-between p-4 border border-border hover:bg-white transition-colors group"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border border-border px-4 py-2 text-[10px] uppercase tracking-[0.15em] hover:bg-hover transition-colors"
                 data-cursor-hover
               >
-                <span className="text-sm">View Live Project</span>
-                <ExternalLink size={14} className="text-text-secondary group-hover:text-text-primary transition-colors" />
+                Visit Project
+                <ExternalLink size={10} />
               </a>
-            </div>
-          </aside>
+            </motion.div>
+          </div>
         </div>
       </div>
     </article>
