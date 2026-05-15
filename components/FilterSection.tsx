@@ -30,19 +30,21 @@ export function FilterSection({ onFilterChange }: FilterSectionProps) {
 
   return (
     <motion.section
-      className="max-w-[1440px] mx-auto px-4 py-6 border-b border-border"
+      className="max-w-[1440px] mx-auto px-4 py-12 md:py-24"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
     >
       <div className="flex flex-wrap items-center gap-3">
+        <span className="text-meta uppercase tracking-[0.2em] text-text-secondary mr-4">Filter By</span>
+        
         {/* Category filter */}
         <div className="relative">
           <select
             value={selectedCategory}
             onChange={(e) => updateFilters({ category: e.target.value })}
-            className="appearance-none bg-transparent border border-border px-3 py-1.5 pr-8 text-[10px] text-text-primary focus:outline-none focus:border-text-primary transition-colors"
+            className="appearance-none bg-white border border-border h-8 px-4 pr-10 text-meta uppercase tracking-widest text-text-primary focus:outline-none focus:border-black transition-all duration-300"
             data-cursor-hover
           >
             <option value="">All Categories</option>
@@ -50,7 +52,7 @@ export function FilterSection({ onFilterChange }: FilterSectionProps) {
               <option key={cat} value={cat}>{cat}</option>
             ))}
           </select>
-          <ChevronDown size={10} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary" />
+          <ChevronDown size={12} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary" />
         </div>
 
         {/* Month filter */}
@@ -58,7 +60,7 @@ export function FilterSection({ onFilterChange }: FilterSectionProps) {
           <select
             value={selectedMonth}
             onChange={(e) => updateFilters({ month: e.target.value })}
-            className="appearance-none bg-transparent border border-border px-3 py-1.5 pr-8 text-[10px] text-text-primary focus:outline-none focus:border-text-primary transition-colors"
+            className="appearance-none bg-white border border-border h-8 px-4 pr-10 text-meta uppercase tracking-widest text-text-primary focus:outline-none focus:border-black transition-all duration-300"
             data-cursor-hover
           >
             <option value="">All Months</option>
@@ -66,7 +68,7 @@ export function FilterSection({ onFilterChange }: FilterSectionProps) {
               <option key={m} value={m}>{m}</option>
             ))}
           </select>
-          <ChevronDown size={10} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary" />
+          <ChevronDown size={12} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary" />
         </div>
 
         {/* Year filter */}
@@ -74,7 +76,7 @@ export function FilterSection({ onFilterChange }: FilterSectionProps) {
           <select
             value={selectedYear}
             onChange={(e) => updateFilters({ year: e.target.value })}
-            className="appearance-none bg-transparent border border-border px-3 py-1.5 pr-8 text-[10px] text-text-primary focus:outline-none focus:border-text-primary transition-colors"
+            className="appearance-none bg-white border border-border h-8 px-4 pr-10 text-meta uppercase tracking-widest text-text-primary focus:outline-none focus:border-black transition-all duration-300"
             data-cursor-hover
           >
             <option value="">All Years</option>
@@ -82,27 +84,28 @@ export function FilterSection({ onFilterChange }: FilterSectionProps) {
               <option key={y} value={y}>{y}</option>
             ))}
           </select>
-          <ChevronDown size={10} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary" />
+          <ChevronDown size={12} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary" />
         </div>
 
         {/* Clear */}
         {(selectedYear || selectedMonth || selectedCategory) && (
           <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
             onClick={() => {
               setSelectedYear('');
               setSelectedMonth('');
               setSelectedCategory('');
               onFilterChange({ category: '', year: '', month: '', search: '' });
             }}
-            className="text-[9px] uppercase tracking-[0.15em] text-text-secondary hover:text-text-primary transition-colors"
+            className="text-meta uppercase tracking-[0.2em] text-text-secondary hover:text-text-primary transition-colors ml-4 border-b border-border"
             data-cursor-hover
           >
-            Clear
+            Clear Filters
           </motion.button>
         )}
       </div>
     </motion.section>
   );
 }
+
