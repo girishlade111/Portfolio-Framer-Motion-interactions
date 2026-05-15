@@ -22,11 +22,11 @@ export function ProjectCard({ project, index, large = false }: ProjectCardProps)
     >
       <Link href={`/project/${project.slug}`} className="block" data-cursor-hover>
         {/* Image */}
-        <div className={`relative overflow-hidden bg-bg-dark ${large ? 'aspect-[4/3]' : 'aspect-[3/4]'}`}>
+        <div className={`relative overflow-hidden bg-bg-dark border-editorial ${large ? 'aspect-[4/3]' : 'aspect-[3/4]'}`}>
           <motion.div
             className="w-full h-full"
-            whileHover={{ scale: 1.015 }}
-            transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+            whileHover={{ scale: 1.01 }}
+            transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
           >
             <Image
               src={project.image}
@@ -39,16 +39,22 @@ export function ProjectCard({ project, index, large = false }: ProjectCardProps)
         </div>
 
         {/* Metadata */}
-        <div className="py-2">
-          <h4 className="text-[11px] font-medium leading-tight tracking-[-0.02em] group-hover:opacity-70 transition-opacity duration-500">
-            {project.title}
-          </h4>
-          <div className="flex items-center justify-between mt-0.5">
-            <span className="text-[9px] text-text-secondary tracking-[0.05em] uppercase">
+        <div className="py-3 px-1 flex flex-col gap-1">
+          <div className="flex items-start justify-between">
+            <h4 className="text-title font-medium leading-tight tracking-tight uppercase group-hover:opacity-70 transition-opacity duration-300">
+              {project.title}
+            </h4>
+            <span className="text-meta text-text-secondary">
+              {project.year}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-meta text-text-secondary tracking-[0.1em] uppercase">
               {project.category}
             </span>
-            <span className="text-[9px] text-text-secondary">
-              {project.year}
+            <span className="w-1 h-px bg-border" />
+            <span className="text-meta text-text-secondary/60">
+              {project.agency}
             </span>
           </div>
         </div>
@@ -56,3 +62,4 @@ export function ProjectCard({ project, index, large = false }: ProjectCardProps)
     </motion.div>
   );
 }
+
