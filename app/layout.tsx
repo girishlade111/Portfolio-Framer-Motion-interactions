@@ -19,7 +19,7 @@ const interTight = Inter_Tight({
   weight: ['300', '400'],
 });
 
-const SITE_URL = 'https://girishlade.com';
+const SITE_URL = 'https://ladestack.in';
 const SITE_NAME = 'Girish Lade — Creative Development Portfolio';
 const SITE_DESCRIPTION =
   'Award-winning creative development portfolio by Girish Lade. Specializing in FWA-inspired design, brutal minimalism, editorial layouts, interactive animations, and ultra-smooth user experiences. Built with Next.js, Framer Motion, and Tailwind CSS.';
@@ -148,8 +148,9 @@ export default function RootLayout({
               description: SITE_DESCRIPTION,
               sameAs: [
                 'https://github.com/girishlade111',
-                'https://linkedin.com/in/girishlade',
-                'https://twitter.com/girishlade',
+                'https://linkedin.com/in/girish-lade-075bba201/',
+                'https://www.instagram.com/girish_lade_/',
+                'https://codepen.io/Girish-Lade-the-looper'
               ],
             }),
           }}
