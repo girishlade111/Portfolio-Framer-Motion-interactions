@@ -124,19 +124,20 @@ export function SidebarMenu({ onClose }: SidebarMenuProps) {
       {/* Bottom Bar */}
       <div className="h-16 md:h-24 border-t border-border flex items-center justify-between px-4">
         <div className="flex items-center gap-12">
-          <a href="#" className="text-meta uppercase tracking-widest hover:opacity-50 transition-opacity" data-cursor-hover>
-            Sign In
+          <a href="mailto:admin@ladestack.in" className="text-meta uppercase tracking-widest hover:opacity-50 transition-opacity" data-cursor-hover>
+            Contact
           </a>
           <div className="h-3 w-px bg-border" />
           <div className="flex gap-8">
-            <a href="#" className="text-meta uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-cursor-hover>TW</a>
-            <a href="#" className="text-meta uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-cursor-hover>LI</a>
-            <a href="#" className="text-meta uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-cursor-hover>IG</a>
+            <a href="https://www.instagram.com/girish_lade_/" target="_blank" rel="noopener noreferrer" className="text-meta uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-cursor-hover>IG</a>
+            <a href="https://www.linkedin.com/in/girish-lade-075bba201/" target="_blank" rel="noopener noreferrer" className="text-meta uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-cursor-hover>LI</a>
+            <a href="https://github.com/girishlade111" target="_blank" rel="noopener noreferrer" className="text-meta uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-cursor-hover>GH</a>
+            <a href="https://codepen.io/Girish-Lade-the-looper" target="_blank" rel="noopener noreferrer" className="text-meta uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors" data-cursor-hover>CP</a>
           </div>
         </div>
-        <button className="h-10 md:h-12 border border-border px-8 text-meta uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-all duration-300" data-cursor-hover>
-          Start a Project
-        </button>
+        <a href="https://ladestack.in" target="_blank" rel="noopener noreferrer" className="h-10 md:h-12 border border-border px-8 flex items-center text-meta uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-all duration-300" data-cursor-hover>
+          ladestack.in
+        </a>
       </div>
     </motion.div>
   );
