@@ -131,3 +131,7 @@ npm run build
 
 Designed & Developed with precision by **Girish Lade**.
 For inquiries, reach out at **[admin@ladestack.in](mailto:admin@ladestack.in)** or visit **[ladestack.in](https://ladestack.in)**.
+
+---
+
+**Built by Girish Lade** — https://ladestack.in
